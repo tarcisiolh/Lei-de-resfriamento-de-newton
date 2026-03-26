@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+<title>Lei de resfriamento de Newton</title>
+<meta charset="UTF-8">
+<style>
+.limparfloat::after{
+    content: "";
+    clear: both;
+    display: table;
+}
+.caixa{
+    border: 0.2em solid black;
+    margin-top: 1em;
+    width: 98%;
+} 
+#logo{
+    float: right;
+    padding-right: 20px;
+    padding-bottom: 5px;
+    height: 100px;
+    width: 100px;
+}   
+#nomes{
+    width: 160px;
+    height: 1.5em;
+    margin-left: 5px;
+    float: left;
+    font-size: x-large;
+    font-family: Arial;
+}
+#center{
+    text-align: center;
+    font-size: x-large;
+    font-style: italic;
+     font: bolder;
+     font-family: Arial;
+}
+.links{
+    text-decoration: none;
+}
+.links:link, .links:hover, .links:visited, .links:active{
+    color: black;
+}
+.links:hover{
+    text-decoration: underline;
+}
+.menu{
+    border-top: 1px solid red;
+    border-bottom: 1px solid red;
+    width: 98%;
+    margin-left: 10px;
+    margin-top: 1em;
+}
+.menu a{
+    float: left;
+    text-align: center;
+    padding: 10px;
+    font-size: 17px;
+}
+.menu a:hover{
+    background-color: lightgray;
+}
+.rodape{
+    left: 0;
+    bottom: 0;
+    width: 98%;
+    line-height: 1em;
+    margin-top: 1em;
+    margin-left: 10px;
+    background-color: whitesmoke;
+    text-align: center;
+    position: absolute;
+}
+#explica{
+    width: 600px;
+    height: 568px;
+    margin-left: 300px;
+    margin-top: 10px;
+    border: 3px solid black;
+    background-color: white;
+    float: left;
+    font-size: large;
+    padding-bottom: 35px;
+    padding-left: 10px;
+}
+#explica2{
+    width: 600px;
+    height: 230px;
+    margin-right: 350px;
+    border: 3px solid black;
+    margin-top: 10px;
+    background-color: white;
+    float: right;
+    font-size: large;
+    padding-bottom: 78px;
+    padding-left: 10px;
+}
+#destaque{
+    color: lightcoral;
+}
+</style>
+</head>
+<body background="gray-concrete-wall.jpg">
+     <div class="limparfloat caixa">
+     <h1 id="center">Temperatura corporal pós-morte</h1>
+     <img src="logo.png" alt="logo bonita" width="90" height="90" id="logo">    
+     <h1 id="nomes">Grupo TTL</h1>
+     </div>
+     <div class="menu limparfloat">
+        <a class="links" href="trabalhinho.html">Página Inicial</a>
+        <a class="links" href="calculadora.html">Calculadora</a>
+        <a class="links" href="grupo.html">Grupo</a>
+     </div>
+     <div id="explica">
+     <p>A Lei de resfriamento de Newton é dada pela fórmula T(t)=Ta+(T0-Ta).e^-k.t <br>
+        O usuário deve informar a temperatura em Celsius de quando a perícia chegar ao local e 1 hora após a chegada, conjuntamente a temperatura ambiente do local <br>
+        O usuário informará o que está sendo descrito como Ta, T(0) e T(1) <br>
+        Para o cálculo de T0 e k que a princípio não tem seus valores mostrados utilizamos os seguintes cálculos:<br>
+        T(0)=Ta+(T0-Ta).e^-k.t<br>
+        T(0)=Ta+(T0-Ta).e^-k.0<br>
+        T(0)=Ta+(T0-Ta).e^0<br>
+        T(0)=Ta+(T0-Ta).1<br>
+        T(0)=Ta+(T0-Ta)<br>
+        T(0)=T0  <br>
+        T(0) é a temperatura informada pelo usuário, digamos que seja 35º, então T0=35<br>
+        Para calcular o k utilizamos a fórmula com t sendo 1:<br>
+        T(1) neste exemplo será utilizado como 34,2º e a temperatura ambiente como 23º<br>
+        T(1)=Ta+(T0-Ta).e^-k.1<br>
+        34,2=23+(35-23).e^-k<br>
+        34,2-23=(35-23).e^-k<br>
+        11,2=(12).e^-k<br>
+        (11,2/12)=e^-k<br>
+        Aplicamos então logaritmo natural nos dois lados da equação<br>
+        ln (11,2/12)=ln e^-k<br>
+        -0.06899287148=-k<br>
+        Multiplicamos por -1<br>
+        0.06899287148=k<br>
+        Assim obtemos o valor de k e temos a fórmula com esses valores<br>
+        T(t)=23+(35-23).e^–0,06899287.t <br>
+        </p>
+        </div>
+        <div id="explica2">
+     <p>Esse foi o jeito no qual nós achamos o melhor modo para obter os valores, e montamos uma fórmula geral em cima disso:<br>
+        T(1)=Ta+(T0-Ta).e^-k.1<br>
+        T(1)-Ta/T0-Ta=e^-k<br>
+        Aplicamos logaritmo natural nos dois lados<br>
+        ln e^-k=ln (T(1)-Ta/T0-Ta)<br>
+        -k=ln (T(1)-Ta/T0-Ta)<br>
+        Multiplicamos por -1<br>
+        k=-ln (T(1)-Ta/T0-Ta)<br>
+        Então sabendo que k vale isso, a fórmula, desta vez geral, ficaria:<br>
+        T(t)=Ta+(T0-Ta).e^+ln(T(1)-Ta/T0-Ta).t<br> <br>
+        <a href="https://pt.symbolab.com/solver/non-linear-system-of-equations-calculator/35%3D23%2B%5Cleft(x-23%5Cright)%5Ccdot%20e%5E%7By%5Ccdot0%7D%2C%2034.2%3D23%2B%5Cleft(x-23%5Cright)%5Ccdot%20e%5E%7By%5Ccdot1%7D?or=input">Bibliografia</a>
+        </p>
+    </div>
+    </div>
+    
+     <div class="limparfloat rodape">
+        <p>
+            Informática 1º Ano <br>
+            IFSUL - Campus Passo Fundo. <br>
+    Estrada Perimetral Leste, 150, Passo Fundo - RS. CEP: 99064-440 <br>
+    Telefone: (54) 3311-2916
+        </p>
+     </div>
+</body>
+</html>
